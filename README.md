@@ -14,6 +14,11 @@ Will play nice(st) with the latest versions of modern browsers:-
 * $ pnpm start
 * Start building!
 
+## New site checklist
+* Edit `site.config.json`: name, description and especially `url`, which defaults to `http://localhost:3000` and is used for the canonical link, Open Graph tags, favicon manifest and sitemap
+* Update `src/html/partials/header.hbs` (title and meta tags) and `robots.txt`
+* Production builds (`pnpm build`) add a Content-Security-Policy meta tag (see `header.hbs`); loosen it there if you add third-party scripts, fonts or embeds
+
 ## Features
 
 ### Javascript

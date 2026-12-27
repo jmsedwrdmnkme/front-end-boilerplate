@@ -54,6 +54,16 @@ import browsersync from 'browser-sync';
 
 
 /*
+ * Site settings (everything site-specific lives in site.config.json so this
+ * file stays identical to the boilerplate and upstream syncs merge cleanly)
+ */
+const site = JSON.parse(await readFile(new URL('./site.config.json', import.meta.url), 'utf8'));
+
+// Set by the build task; the dev server injects an inline script that a CSP would block
+let production = false;
+
+
+/*
  * Paths
  */
 const paths = {
@@ -122,7 +132,8 @@ async function partials() {
 function templates() {
   return src(`${paths.html.src}*.hbs`)
     .pipe(transform(async file => {
-      const html = handlebars.compile(file.contents.toString())({});
+      const page = file.stem === 'index' ? '' : file.stem;
+      const html = handlebars.compile(file.contents.toString())({ site, page, production });
       file.contents = Buffer.from(await htmlmin(html, {
         collapseWhitespace: true,
         removeComments: true
@@ -248,15 +259,15 @@ function favicon() {
   return src(paths.favicon.src, {encoding: false})
     .pipe(
       favicons({
-        appName: 'Front End Boilerplate',
-        appShortName: 'FEB',
-        appDescription: 'Modern, optimised, minimal front end boilerplate; installed and kept up to date via PNPM.',
-        developerName: 'James Monk',
-        developerURL: 'https://github.com/jmsedwrdmnkme/front-end-boilerplate',
+        appName: site.name,
+        appShortName: site.shortName,
+        appDescription: site.description,
+        developerName: site.developerName,
+        developerURL: site.developerURL,
         background: '#020307',
         theme_color: '#020307',
         path: 'favicons/',
-        url: 'http://localhost:3000',
+        url: site.url,
         display: 'standalone',
         orientation: 'portrait',
         scope: '/',
@@ -281,7 +292,7 @@ function favicon() {
 function sitemaps() {
   return src([`${paths.html.dest}*.html`], { read: false })
     .pipe(sitemap({
-      siteUrl: 'http://localhost:3000',
+      siteUrl: site.url,
       fileName: 'sitemap.xml',
       changefreq: 'weekly',
       priority: function(siteUrl, loc) {
@@ -325,7 +336,9 @@ function watchFiles() {
  * Processes
  */
 const html = parallel(series(partials, templates), robots);
-export const build = series(clean, favicon, html, styles, criticalStyles, lint, scripts, images, sitemaps);
-const watchSrc = series(build, browserSync, watchFiles);
+const buildTasks = series(clean, favicon, html, styles, criticalStyles, lint, scripts, images, sitemaps);
+const setProduction = async () => { production = true; };
+export const build = series(setProduction, buildTasks);
+const watchSrc = series(buildTasks, browserSync, watchFiles);
 
 export default watchSrc;
