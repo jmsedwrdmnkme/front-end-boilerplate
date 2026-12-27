@@ -22,7 +22,7 @@
   "type": "module",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@fullhuman/postcss-purgecss": "^8.0.0",
+    "@fullhuman/postcss-purgecss": "^9.1.0",
     "bootstrap": "^5.3.9",
     "browser-sync": "^3.0.4",
     "critical": "^9.1.0",
