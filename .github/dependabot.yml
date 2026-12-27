@@ -9,6 +9,10 @@ updates:
       dependencies:
         patterns: ["*"]
         update-types: [minor, patch]
+    ignore:
+      # Bootstrap 5.3 relies on global colour functions removed in Sass 2; drop once Bootstrap supports Sass 2
+      - dependency-name: sass-embedded
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
