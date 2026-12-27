@@ -1,0 +1,8 @@
+{
+  "name": "Front End Boilerplate",
+  "shortName": "FEB",
+  "description": "Modern, optimised, minimal front end boilerplate; installed and kept up to date via PNPM.",
+  "url": "http://localhost:3000",
+  "developerName": "James Monk",
+  "developerURL": "https://github.com/jmsedwrdmnkme/front-end-boilerplate"
+}

@@ -10,36 +10,34 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
-  "packageManager": "pnpm@12.10.1",
+  "license": "GPL-3.0-only",
+  "packageManager": "pnpm@12.31.0",
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.21.0",
+      "version": "12.31.0",
       "onFail": "download"
     }
   },
   "type": "module",
-  "dependencies": {
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@fullhuman/postcss-purgecss": "^8.0.0",
     "bootstrap": "^5.3.9",
     "browser-sync": "^3.0.4",
     "critical": "^9.0.0",
     "esbuild": "^0.28.2",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0",
     "gulp": "^5.0.1",
     "gulp-favicons": "^4.0.2",
     "gulp-sitemap": "^8.0.0",
     "handlebars": "^4.7.10",
     "html-minifier-terser": "^7.2.0",
+    "playwright": "^1.65.1",
     "postcss": "^8.5.33",
     "sass-embedded": "^1.108.2",
     "sharp": "^0.35.5",
     "svgo": "^4.1.0"
-  },
-  "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "eslint": "^10.15.0",
-    "globals": "^17.14.0",
-    "playwright": "^1.65.1"
   }
 }

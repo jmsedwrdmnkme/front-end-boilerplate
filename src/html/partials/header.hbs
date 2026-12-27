@@ -4,6 +4,9 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{{#if @root.production}}
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+{{/if}}
 
 <title>Front End Boilerplate | James Monk</title>
 
@@ -12,8 +15,10 @@
 <meta property="og:title" content="Front end boilerplate">
 <meta property="og:type" content="website">
 <meta property="og:description" content="Minimal front end boilerplate, kept up to date via Node package manager.">
-<meta property="og:url" content="http://localhost:3000">
-<meta property="og:image" content="http://localhost:3000/favicons/android-chrome-512x512.png">
+<meta property="og:url" content="{{@root.site.url}}/{{@root.page}}">
+<meta property="og:image" content="{{@root.site.url}}/favicons/android-chrome-512x512.png">
+
+<link rel="canonical" href="{{@root.site.url}}/{{@root.page}}">
 
 {{> favicon }}
 
