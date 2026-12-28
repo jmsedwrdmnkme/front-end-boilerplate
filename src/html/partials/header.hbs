@@ -8,13 +8,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 {{/if}}
 
-<title>Front End Boilerplate | James Monk</title>
+<title>{{ title }}</title>
 
-<meta name="description" content="Minimal front end boilerplate, kept up to date via Node package manager.">
-<meta name="keywords" content="front end, development, html5, css3, web development, gulp, node, npm">
-<meta property="og:title" content="Front end boilerplate">
+<meta name="description" content="{{ meta-title }}">
+<meta name="keywords" content="{{ keywords }}">
+<meta property="og:title" content="{{ title }}">
 <meta property="og:type" content="website">
-<meta property="og:description" content="Minimal front end boilerplate, kept up to date via Node package manager.">
+<meta property="og:description" content="{{ meta-title }}">
 <meta property="og:url" content="{{@root.site.url}}/{{@root.page}}">
 <meta property="og:image" content="{{@root.site.url}}/favicons/android-chrome-512x512.png">
 
